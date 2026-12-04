@@ -1,0 +1,21 @@
+FROM maven:3.9.11-eclipse-temurin-17 AS build
+WORKDIR /build
+COPY . .
+# 构建时替换公共配置，避免把旧配置中的凭据和上游地址打进云端 JAR。
+COPY script/cloudbase/application.yaml yshop-server/src/main/resources/application.yaml
+RUN mvn -B -ntp -s script/cloudbase/maven-settings.xml \
+    -Daether.connector.http.retryHandler.count=5 \
+    -pl yshop-server -am package -Dmaven.test.skip=true
+
+FROM eclipse-temurin:17-jre-jammy
+WORKDIR /app
+ENV TZ=Asia/Shanghai \
+    JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=60.0 -XX:+ExitOnOutOfMemoryError"
+RUN groupadd --gid 10001 yshop && useradd --uid 10001 --gid yshop --no-create-home yshop
+COPY --from=build /build/yshop-server/target/yshop-server.jar /app/app.jar
+COPY script/cloudbase/application.yaml script/cloudbase/logback.xml /app/config/
+COPY script/cloudbase/entrypoint.sh /app/entrypoint.sh
+RUN chmod 0555 /app/entrypoint.sh
+USER 10001:10001
+EXPOSE 48081
+ENTRYPOINT ["/bin/sh", "/app/entrypoint.sh"]

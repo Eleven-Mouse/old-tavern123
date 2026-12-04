@@ -1,0 +1,53 @@
+# 本地开发专用：后端、前端在宿主机运行，连接 127.0.0.1。
+name: old-tavern-local
+
+services:
+  mysql:
+    image: mysql:8.4.8
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3306:3306"
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_DATABASE: drink-open
+      MYSQL_ROOT_PASSWORD: "123456"
+      # 允许宿主机通过 Docker 端口映射连接；端口仅绑定本机。
+      MYSQL_ROOT_HOST: "%"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 仅在全新数据卷首次启动时初始化，已有数据库不会重新导入。
+      - type: bind
+        source: ./yshop-drink-boot3/sql/yixiang-drink-open-full.sql
+        target: /docker-entrypoint-initdb.d/01-schema.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u root -D $$MYSQL_DATABASE -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 120s
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    environment:
+      TZ: Asia/Shanghai
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql-data:
+  redis-data:

@@ -1,0 +1,19 @@
+# 示例配置，不会自动启用；复制到受控生产配置并核对目标后再启用。
+yshop:
+  backup:
+    auto-enabled: ${BACKUP_AUTO_ENABLED:false}
+    cron: ${BACKUP_CRON:0 0 4 * * ?}
+    directory: ${BACKUP_DIRECTORY:./data/backup}
+    retention-days: ${BACKUP_RETENTION_DAYS:30}
+    timeout-seconds: ${BACKUP_TIMEOUT_SECONDS:600}
+    shop-id: ${BACKUP_SHOP_ID:0}
+    # 恢复还要求显式使用restore-maintenance profile，禁止在日常营业服务启用。
+    restore-enabled: ${BACKUP_RESTORE_ENABLED:false}
+    mysql:
+      host: ${BACKUP_DB_HOST}
+      port: ${BACKUP_DB_PORT:3306}
+      database: ${BACKUP_DB_NAME}
+      username: ${BACKUP_DB_USER}
+      password: ${BACKUP_DB_PASSWORD}
+      dump-command: ${BACKUP_DUMP_COMMAND:mysqldump}
+      command: ${BACKUP_MYSQL_COMMAND:mysql}

@@ -1,0 +1,17 @@
+{
+  "pages": [
+    {"path": "pages/login/index", "style": {"navigationBarTitleText": "员工登录"}},
+    {"path": "pages/workbench/index", "style": {"navigationBarTitleText": "服务员工作台", "enablePullDownRefresh": true}},
+    {"path": "pages/order/pending", "style": {"navigationBarTitleText": "待提交请求"}},
+    {"path": "pages/order/create", "style": {"navigationBarTitleText": "代客下单"}},
+    {"path": "pages/order/list", "style": {"navigationBarTitleText": "桌台任务", "enablePullDownRefresh": true}},
+    {"path": "pages/order/detail", "style": {"navigationBarTitleText": "订单处理"}},
+    {"path": "pages/order/table-op", "style": {"navigationBarTitleText": "桌台操作"}},
+    {"path": "pages/voucher/check", "style": {"navigationBarTitleText": "验券登记"}},
+    {"path": "pages/member/find", "style": {"navigationBarTitleText": "会员识别"}},
+    {"path": "pages/member/invite", "style": {"navigationBarTitleText": "新客引导绑定"}},
+    {"path": "pages/social-reward/index", "style": {"navigationBarTitleText": "社媒活动与奖励"}},
+    {"path": "pages/payroll/index", "style": {"navigationBarTitleText": "我的业绩与薪酬"}}
+  ],
+  "globalStyle": {"navigationBarTextStyle": "white", "navigationBarBackgroundColor": "#1a1a1a", "backgroundColor": "#1a1a1a"}
+}

@@ -1,0 +1,61 @@
+.member-page {
+  min-height: 100vh;
+  background: $bg-page;
+  color: $text-color-base;
+}
+.member-content {
+  max-width: 900px;
+  margin: auto;
+  padding: 28rpx 32rpx 48rpx;
+}
+.member-panel {
+  padding: 0 26rpx;
+  border: 1rpx solid $border-color-light;
+  border-radius: 14rpx;
+  background: $bg-color;
+}
+button {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 26rpx;
+  &::after {
+    border: 0;
+  }
+  &[disabled] {
+    opacity: 0.45;
+  }
+}
+.mine-detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  padding: 24rpx 0;
+  font-size: 25rpx;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  & + & {
+    border-top: 1rpx solid $border-color-light;
+  }
+  &__title {
+    font-size: 27rpx;
+    color: $text-color-base;
+  }
+}
+.mine-description {
+  display: block;
+  color: $text-color-assist;
+  font-size: 24rpx;
+  line-height: 1.8;
+}
+.mine-warning {
+  color: #e8bc92;
+}
+.mine-secondary-button {
+  width: 100%;
+  min-height: 44px;
+  padding: 18rpx 20rpx;
+  background: $bg-color-grey;
+  color: $text-color-base;
+  border-radius: 8rpx;
+  font-size: 25rpx;
+}

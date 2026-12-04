@@ -1,0 +1,503 @@
+.payroll-page {
+  padding: 8px 4px;
+  color: var(--el-text-color-primary);
+}
+.payroll-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+.payroll-eyebrow {
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
+  letter-spacing: 1px;
+}
+.payroll-heading h1 {
+  margin: 8px 0 10px;
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.payroll-heading p {
+  margin: 0;
+  color: var(--el-text-color-secondary);
+  font-size: 14px;
+}
+.heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.heading-actions :deep(.el-date-editor) {
+  width: 170px;
+  height: 40px;
+}
+.heading-actions .el-button .el-icon {
+  margin-right: 6px;
+}
+.payroll-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 20px;
+  border: 1px solid var(--el-border-color-extra-light);
+  border-radius: 12px;
+  background: var(--el-bg-color);
+}
+.metric-card > div {
+  min-width: 0;
+}
+.metric-card div > span {
+  font-size: 13px;
+  color: var(--el-text-color-regular);
+}
+.metric-card strong {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(19px, 1.65vw, 27px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.metric-card small {
+  margin-left: 7px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--el-text-color-secondary);
+}
+.metric-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 21px;
+}
+.mint {
+  color: var(--el-color-success);
+  background: var(--el-color-success-light-9);
+}
+.blue {
+  color: var(--el-color-primary);
+  background: var(--el-color-primary-light-9);
+}
+.amber {
+  color: var(--el-color-warning);
+  background: var(--el-color-warning-light-9);
+}
+.rose {
+  color: var(--el-color-danger);
+  background: var(--el-color-danger-light-9);
+}
+.summary-note,
+.detail-hint {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--el-text-color-secondary);
+}
+.summary-note {
+  margin: 12px 0 20px;
+}
+.payroll-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 16px;
+  margin: 16px 0;
+  border: 1px solid var(--el-color-warning-light-7);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+}
+.notice-warning {
+  background: var(--el-color-warning-light-9);
+  color: var(--el-color-warning-dark-2);
+}
+.payroll-notice .notice-text {
+  flex: 1;
+}
+.notice-button {
+  cursor: pointer;
+}
+.notice-button:focus-visible {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: 3px;
+}
+.notice-button:disabled {
+  cursor: wait;
+}
+.payroll-list {
+  margin-top: 20px;
+  padding: 8px 20px 0;
+  overflow: hidden;
+  border: 1px solid var(--el-border-color-extra-light);
+  border-radius: 12px;
+  background: var(--el-bg-color);
+}
+.payroll-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+}
+.payroll-tabs {
+  min-width: 0;
+  flex: 1;
+}
+.payroll-tabs :deep(.el-tabs__header) {
+  margin: 0;
+}
+.payroll-tabs :deep(.el-tabs__nav-wrap::after) {
+  display: none;
+}
+.payroll-tabs :deep(.el-tabs__item) {
+  height: 60px;
+  padding: 0 14px;
+  font-weight: 500;
+}
+.tab-count {
+  margin-left: 7px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--el-fill-color);
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+}
+.list-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.list-filters .el-input {
+  width: 180px;
+}
+.list-filters .el-select {
+  width: 150px;
+}
+.payroll-list :deep(.el-table) {
+  font-variant-numeric: tabular-nums;
+}
+.payroll-list :deep(.el-table th.el-table__cell) {
+  background: var(--el-fill-color-light);
+  color: var(--el-text-color-regular);
+  font-weight: 500;
+}
+.payroll-list :deep(.el-table td.el-table__cell) {
+  padding: 17px 0;
+  cursor: pointer;
+}
+.payroll-list :deep(.selected-payroll-row) {
+  --el-table-tr-bg-color: var(--el-color-primary-light-9);
+}
+.employee-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.employee-avatar {
+  display: inline-grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--el-color-primary-light-9);
+  color: var(--el-color-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+.employee-cell small {
+  display: block;
+  margin-top: 4px;
+  color: var(--el-text-color-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.row-total {
+  color: var(--el-text-color-primary);
+  font-weight: 650;
+}
+.issue-count {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--el-color-danger);
+}
+.list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0;
+}
+:global(.payroll-drawer .el-drawer__header) {
+  margin-bottom: 0;
+  padding: 24px;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+.payroll-drawer h2 {
+  margin: 0;
+  color: var(--el-text-color-primary);
+  font-size: 21px;
+}
+:global(.payroll-drawer .el-drawer__header p) {
+  margin: 7px 0 0;
+  font-size: 13px;
+}
+:global(.payroll-drawer .el-drawer__body) {
+  padding: 24px;
+}
+:global(.payroll-drawer .el-drawer__footer) {
+  padding: 16px 24px;
+  border-top: 1px solid var(--el-border-color-lighter);
+}
+.detail-employee {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.employee-avatar.large {
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
+  font-size: 23px;
+}
+.detail-employee > strong {
+  flex: 1;
+  font-size: 19px;
+}
+.payroll-detail :deep(.el-step__title) {
+  font-size: 12px;
+}
+.detail-amount {
+  padding: 20px;
+  margin-top: 24px;
+  border-radius: 10px;
+  background: var(--el-color-primary-light-9);
+  font-variant-numeric: tabular-nums;
+}
+.detail-amount > span {
+  font-size: 13px;
+}
+.detail-amount > strong {
+  display: block;
+  margin: 8px 0 20px;
+  font-size: 34px;
+  line-height: 1.3;
+  color: var(--el-color-primary);
+  font-weight: 650;
+}
+.detail-amount-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  border-top: 1px solid var(--el-color-primary-light-7);
+  padding-top: 15px;
+}
+.detail-amount-split span {
+  display: block;
+  font-size: 12px;
+  color: var(--el-text-color-regular);
+}
+.detail-amount-split b {
+  display: block;
+  margin-top: 8px;
+  font-size: 19px;
+}
+.amount-breakdown {
+  margin: 20px 0;
+  padding: 0 16px;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 8px;
+}
+.amount-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--el-border-color-extra-light);
+  font-size: 13px;
+}
+.amount-breakdown > div:last-child {
+  border-bottom: 0;
+}
+.amount-breakdown dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.detail-tabs :deep(.el-tabs__item) {
+  padding: 0 14px;
+}
+.history-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--el-border-color-extra-light);
+  font-size: 13px;
+}
+.history-entry p {
+  margin: 6px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.history-entry small {
+  color: var(--el-text-color-secondary);
+}
+.history-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--el-color-primary-light-3);
+  margin-top: 5px;
+}
+.recent-payment {
+  margin-top: 22px;
+  font-size: 12px;
+}
+.recent-payment h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.recent-payment > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 6px;
+}
+.recent-payment p {
+  color: var(--el-text-color-secondary);
+  overflow-wrap: anywhere;
+}
+.drawer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.drawer-footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.drawer-footer .el-button + .el-button {
+  margin-left: 0;
+}
+.drawer-footer small {
+  color: var(--el-text-color-secondary);
+  font-size: 11px;
+}
+.payment-context {
+  padding: 16px;
+  background: var(--el-fill-color-light);
+  border-radius: 8px;
+}
+.payment-context strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  color: var(--el-color-primary);
+}
+.payroll-rules p {
+  line-height: 1.9;
+  margin: 0 0 18px;
+}
+.payroll-rules b {
+  display: block;
+  margin-bottom: 5px;
+}
+:global(.payroll-overlay) {
+  background: rgb(15 23 42 / 12%);
+}
+@media (max-width: 1280px) {
+  .payroll-metrics {
+    gap: 12px;
+  }
+  .metric-card {
+    gap: 10px;
+    padding: 20px 14px;
+  }
+  .payroll-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 14px;
+  }
+  .list-filters {
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 768px) {
+  .payroll-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .heading-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .payroll-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric-card {
+    padding: 16px 12px;
+    gap: 9px;
+  }
+  .metric-icon {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+  }
+  .metric-card strong {
+    font-size: 18px;
+  }
+  .metric-card div > span {
+    font-size: 11px;
+  }
+  .payroll-list {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  .list-filters {
+    flex-wrap: wrap;
+  }
+  .list-filters .el-input {
+    flex: 1;
+    min-width: 140px;
+  }
+  .list-filters .el-select {
+    width: 140px;
+  }
+  .list-footer {
+    flex-wrap: wrap;
+  }
+  :global(.payroll-drawer .el-drawer__body) {
+    padding: 16px;
+  }
+  .drawer-footer {
+    align-items: flex-end;
+  }
+  .drawer-footer small {
+    max-width: 80px;
+  }
+}

@@ -1,0 +1,585 @@
+/* ============================================================
+   暗黑哥特主题（Dark Gothic Theme）
+   - 排版布局规则：明暗双模式共享（通过 --gothic-* 变量适配）
+   - 配色规则：暗黑专属写在 html.dark；白天模式为「羊皮纸暖金」变体
+   色板（暗黑）：
+     背景  #0d0b12 页面 / #161320 卡片 / #1e1a2a 悬浮
+     主色  #b8924a 紫金  点缀：#8c2f39 血红 / #6b4fa0 暗紫
+     文字  #e8e2d6 主 / #9a92a8 次 / #5c5566 禁用
+     边框  #2c2638
+   ============================================================ */
+
+/* ---------- 哥特语义变量：白天（羊皮纸暖金） ---------- */
+:root {
+  --gothic-gold: #b8924a;
+  --gothic-gold-hover: #c4a66c;
+  --gothic-gold-active: #9d7b3f;
+  /* 金色底上的文字（两模式一致用深色） */
+  --gothic-on-gold: #16121f;
+  /* 金色文字：白天用深金保证对比度，暗黑用亮金 */
+  --gothic-gold-text: #9d7b3f;
+  --gothic-gold-text-hover: #7a5f2f;
+
+  --gothic-border: #ded8cc;
+  --gothic-border-light: #eae6dd;
+  --gothic-border-dark: #cfc8ba;
+  --gothic-card-bg: #ffffff;
+  --gothic-card-sub-bg: #faf8f2;
+  --gothic-text-secondary: #8a8274;
+  --gothic-scrollbar: #cfc8ba;
+  --gothic-scrollbar-hover: #b8924a;
+  --gothic-mask: rgba(246, 243, 236, 0.7);
+  --gothic-overlay-shadow: 0 16px 48px rgba(74, 58, 28, 0.16);
+
+  /* 白天模式：暖金主色梯度（混白计算），避免 EP 默认蓝色梯度残留 */
+  --el-color-primary-light-3: #cdb280;
+  --el-color-primary-light-5: #dbc8a4;
+  --el-color-primary-light-7: #e9dec8;
+  --el-color-primary-light-8: #f1e9da;
+  --el-color-primary-light-9: #f8f4ed;
+  --el-color-primary-dark-2: #93753b;
+
+  /* 白天页面底色：羊皮纸暖白 */
+  --el-bg-color-page: #f6f3ec;
+  --app-content-bg-color: #f6f3ec;
+
+  /* 白天边框：暖灰替代冷灰 */
+  --el-border-color: #ded8cc;
+  --el-border-color-light: #e6e1d8;
+  --el-border-color-lighter: #ede9e1;
+  --el-border-color-extra-light: #f4f1ea;
+}
+
+/* ---------- 哥特语义变量：暗黑覆盖 ---------- */
+html.dark {
+  --gothic-gold-text: #c4a66c;
+  --gothic-gold-text-hover: #d6ba8a;
+
+  --gothic-border: #2c2638;
+  --gothic-border-light: #262031;
+  --gothic-border-dark: #363045;
+  --gothic-card-bg: #161320;
+  --gothic-card-sub-bg: #14111b;
+  --gothic-text-secondary: #9a92a8;
+  --gothic-scrollbar: #332c44;
+  --gothic-scrollbar-hover: #4a3d29;
+  --gothic-mask: rgba(13, 11, 18, 0.7);
+  --gothic-overlay-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+
+  /* 覆盖 var.css 的 .dark 规则（本文件 :root 在其之后声明，需显式还原） */
+  --app-content-bg-color: var(--el-bg-color);
+
+  /* ---------- Element Plus 暗黑变量覆盖 ---------- */
+  --el-bg-color: #161320;
+  --el-bg-color-overlay: #1a1626;
+  --el-bg-color-page: #0d0b12;
+
+  --el-text-color-primary: #e8e2d6;
+  --el-text-color-regular: #c9c2b8;
+  --el-text-color-secondary: #9a92a8;
+  --el-text-color-placeholder: #5c5566;
+  --el-text-color-disabled: #4a4453;
+
+  --el-border-color: #2c2638;
+  --el-border-color-light: #262031;
+  --el-border-color-lighter: #221c2e;
+  --el-border-color-extra-light: #1e1a2a;
+  --el-border-color-dark: #363045;
+  --el-border-color-darker: #3e3752;
+
+  --el-fill-color: #221d30;
+  --el-fill-color-dark: #2a2438;
+  --el-fill-color-darker: #332c44;
+  --el-fill-color-light: #1d1829;
+  --el-fill-color-lighter: #191524;
+  --el-fill-color-extra-light: #171322;
+  --el-fill-color-blank: #161320;
+
+  --el-mask-color: rgba(8, 6, 12, 0.75);
+  --el-mask-color-extra-light: rgba(8, 6, 12, 0.4);
+
+  /* 主色：紫金（梯度按暗黑模式混入深背景计算） */
+  --el-color-primary: #b8924a;
+  --el-color-primary-dark-2: #c4a66c;
+  --el-color-primary-light-3: #876d3b;
+  --el-color-primary-light-5: #67542f;
+  --el-color-primary-light-7: #463b24;
+  --el-color-primary-light-8: #372f1e;
+  --el-color-primary-light-9: #282318;
+
+  /* 语义色：整体压暗以贴合哥特氛围 */
+  --el-color-success: #4a7c59;
+  --el-color-success-light-3: #41694c;
+  --el-color-success-light-5: #35533d;
+  --el-color-success-light-7: #293e2e;
+  --el-color-success-light-8: #213225;
+  --el-color-success-light-9: #18251c;
+  --el-color-success-dark-2: #5c946e;
+
+  --el-color-warning: #b3822e;
+  --el-color-warning-light-3: #98712c;
+  --el-color-warning-light-5: #77592a;
+  --el-color-warning-light-7: #574124;
+  --el-color-warning-light-8: #44331f;
+  --el-color-warning-light-9: #2f2419;
+  --el-color-warning-dark-2: #c2963f;
+
+  --el-color-danger: #a83240;
+  --el-color-danger-light-3: #8d3040;
+  --el-color-danger-light-5: #6e2b38;
+  --el-color-danger-light-7: #502430;
+  --el-color-danger-light-8: #3f2027;
+  --el-color-danger-light-9: #2b191d;
+  --el-color-danger-dark-2: #ba4453;
+
+  --el-color-error: #a83240;
+  --el-color-error-light-3: #8d3040;
+  --el-color-error-light-5: #6e2b38;
+  --el-color-error-light-7: #502430;
+  --el-color-error-light-8: #3f2027;
+  --el-color-error-light-9: #2b191d;
+  --el-color-error-dark-2: #ba4453;
+
+  --el-color-info: #6b6478;
+  --el-color-info-light-3: #5e5769;
+  --el-color-info-light-5: #4b4654;
+  --el-color-info-light-7: #38343f;
+  --el-color-info-light-8: #2c2933;
+  --el-color-info-light-9: #1f1d25;
+  --el-color-info-dark-2: #7a738a;
+
+  --el-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --el-box-shadow-light: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
+  background-color: var(--el-bg-color-page);
+}
+
+/* ============================================================
+   共享：排版布局（明暗双模式通用）
+   ============================================================ */
+
+/* ---------- 滚动条 / 选区 ---------- */
+* {
+  scrollbar-color: var(--gothic-scrollbar) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--gothic-scrollbar);
+  border-radius: 4px;
+
+  &:hover {
+    background-color: var(--gothic-scrollbar-hover);
+  }
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::selection {
+  background-color: rgba(184, 146, 74, 0.3);
+}
+
+/* ---------- 按钮 ---------- */
+.el-button {
+  --el-button-outline-color: rgba(184, 146, 74, 0.4);
+  border-radius: 6px;
+  transition:
+    background-color var(--transition-time-02),
+    border-color var(--transition-time-02),
+    box-shadow var(--transition-time-02);
+
+  &--primary {
+    /* 紫金实底配深色文字，保证对比度 */
+    --el-button-text-color: #16121f;
+    --el-button-hover-text-color: #16121f;
+    background-color: var(--gothic-gold);
+    border-color: var(--gothic-gold);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      background-color: var(--gothic-gold-hover);
+      border-color: var(--gothic-gold-hover);
+      box-shadow: 0 0 10px rgba(184, 146, 74, 0.35);
+    }
+
+    &:active {
+      background-color: var(--gothic-gold-active);
+      border-color: var(--gothic-gold-active);
+      box-shadow: none;
+    }
+
+    &.is-plain,
+    &.is-text,
+    &.is-link {
+      --el-button-text-color: var(--gothic-gold-text);
+      --el-button-hover-text-color: var(--gothic-gold-text-hover);
+      --el-button-bg-color: rgba(184, 146, 74, 0.12);
+      --el-button-border-color: rgba(184, 146, 74, 0.5);
+      --el-button-hover-bg-color: rgba(184, 146, 74, 0.2);
+      --el-button-hover-border-color: rgba(196, 166, 108, 0.7);
+      background-color: var(--el-button-bg-color);
+      font-weight: normal;
+    }
+  }
+
+  &--small,
+  &--small.is-link {
+    border-radius: 4px;
+  }
+
+  &.is-link {
+    padding: 2px 4px;
+  }
+}
+
+/* ---------- 卡片 ---------- */
+.el-card {
+  --el-card-bg-color: var(--gothic-card-bg);
+  border-radius: 6px;
+  border: 1px solid var(--gothic-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+
+  &:hover {
+    border-color: rgba(184, 146, 74, 0.45);
+  }
+
+  .el-card__header {
+    border-bottom-color: var(--gothic-border-light);
+    letter-spacing: 0.5px;
+  }
+}
+
+/* 「搜索卡片 + 表格卡片」堆叠时：搜索卡降为轻量附属，弱化两张卡的割裂感 */
+.el-card:has(+ .el-card) {
+  background-color: var(--gothic-card-sub-bg);
+  border-color: var(--gothic-border-light);
+  margin-bottom: 12px;
+  box-shadow: none;
+
+  &:hover {
+    border-color: var(--gothic-border);
+  }
+}
+
+.el-card__body {
+  padding: 16px;
+}
+
+/* 卡片内工具栏按钮（新增/导出等）：与下方内容留出间距 */
+.el-card__body > .el-button,
+.el-card__body > div > .el-button {
+  margin: 0 12px 12px 0;
+}
+
+.el-card__body > .el-button + .el-button,
+.el-card__body > div > .el-button + .el-button {
+  margin-left: 0;
+}
+
+/* 表格上方的操作工具栏间距 */
+.el-card__body > .el-button + .el-table,
+.el-card__body > .el-form + .el-table,
+.el-card__body > .el-alert + .el-table {
+  margin-top: 12px;
+}
+
+/* 表格下方分页：右下对齐，保持呼吸感 */
+.el-card__body > .el-pagination {
+  margin-top: 14px;
+  justify-content: flex-end;
+}
+
+/* ---------- 搜索表单 ---------- */
+.el-form--inline .el-form-item {
+  margin-right: 16px;
+  margin-bottom: 14px;
+}
+
+/* ---------- 表格 ---------- */
+.el-table {
+  border-radius: 6px;
+  overflow: hidden;
+
+  th.el-table__cell {
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+}
+
+/* 表格操作列按钮：紧凑排列，自动换行不溢出 */
+.el-table .el-button + .el-button {
+  margin-left: 6px;
+}
+
+.el-table .cell {
+  word-break: break-word;
+}
+
+/* ---------- 弹窗 / 抽屉 ---------- */
+.el-dialog,
+.el-drawer,
+.el-message-box {
+  border: 1px solid var(--gothic-border);
+  box-shadow: var(--gothic-overlay-shadow);
+}
+
+.el-dialog {
+  border-radius: 6px;
+
+  .el-dialog__title {
+    letter-spacing: 1px;
+  }
+
+  .el-dialog__footer {
+    padding-top: 14px;
+    border-top: 1px solid var(--gothic-border-light);
+
+    .el-button + .el-button {
+      margin-left: 12px;
+    }
+  }
+}
+
+/* ---------- 详情描述（Descriptions） ---------- */
+.el-descriptions {
+  .el-descriptions__label {
+    color: var(--gothic-text-secondary);
+    letter-spacing: 0.5px;
+  }
+
+  .el-descriptions__body {
+    background-color: transparent;
+  }
+
+  &.is-bordered .el-descriptions__cell {
+    border-color: var(--gothic-border-light);
+  }
+}
+
+/* ---------- 标签 ---------- */
+.el-tag {
+  border-radius: 4px;
+}
+
+/* ---------- 分页 ---------- */
+.el-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-hover-color: var(--gothic-gold-text);
+
+  .el-pager li {
+    border-radius: 4px;
+
+    &.is-active {
+      background-color: var(--gothic-gold);
+      color: var(--gothic-on-gold);
+    }
+  }
+
+  button {
+    border-radius: 4px;
+  }
+}
+
+html.dark .el-pagination {
+  --el-pagination-button-bg-color: #1d1829;
+}
+
+/* ---------- 菜单（哥特仪式感；侧边栏始终深色，两模式通用） ---------- */
+.el-menu {
+  border-right: none;
+
+  .el-menu-item,
+  .el-sub-menu__title {
+    letter-spacing: 0.5px;
+  }
+}
+
+/* 侧边菜单：icon 配色 + 圆角悬浮块 + 选中金色指示条 */
+.v-menu {
+  .el-menu-item,
+  .el-sub-menu__title {
+    margin: 2px 8px;
+    border-radius: 4px;
+    transition:
+      background-color var(--transition-time-02),
+      color var(--transition-time-02),
+      box-shadow var(--transition-time-02);
+
+    .el-icon {
+      color: #9a92a8;
+      font-size: 16px;
+      transition:
+        color var(--transition-time-02),
+        transform var(--transition-time-02);
+    }
+
+    &:hover .el-icon {
+      color: #d6ba8a;
+    }
+  }
+
+  .el-menu-item.is-active {
+    box-shadow: 0 0 12px rgba(184, 146, 74, 0.25);
+
+    .el-icon {
+      color: #d6ba8a;
+    }
+
+    &::before {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 3px;
+      height: 55%;
+      background: linear-gradient(180deg, #d6ba8a, #9d7b3f);
+      border-radius: 2px;
+      transform: translateY(-50%);
+      content: '';
+    }
+  }
+
+  /* 折叠态收窄边距，保持图标居中 */
+  .el-menu--collapse .el-menu-item,
+  .el-menu--collapse .el-sub-menu__title {
+    margin: 2px 4px;
+  }
+}
+
+/* 弹出子菜单（折叠/顶部模式）同样处理 icon */
+.v-menu-popper--vertical,
+.v-menu-popper--horizontal {
+  .el-menu-item,
+  .el-sub-menu__title {
+    .el-icon {
+      color: #9a92a8;
+    }
+  }
+
+  .el-menu-item.is-active,
+  .el-menu-item:hover {
+    .el-icon {
+      color: #d6ba8a;
+    }
+  }
+}
+
+/* ---------- 其他组件 ---------- */
+.el-tabs__item {
+  letter-spacing: 0.5px;
+
+  &.is-active {
+    color: var(--gothic-gold-text);
+  }
+}
+
+.el-loading-mask {
+  background-color: var(--gothic-mask);
+}
+
+/* 顶部工具栏图标悬浮：金色反馈 */
+.el-tooltip__trigger:hover,
+.v-tools-header .el-icon:hover {
+  color: var(--gothic-gold-text);
+}
+
+/* ---------- 选中态（开关/复选/单选/日期） ---------- */
+.el-switch.is-checked .el-switch__core {
+  background-color: var(--gothic-gold);
+  border-color: var(--gothic-gold);
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: var(--gothic-gold);
+  border-color: var(--gothic-gold);
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label,
+.el-radio__input.is-checked + .el-radio__label {
+  color: var(--gothic-gold-text);
+}
+
+.el-date-table td.today .el-date-table-cell__text {
+  color: var(--gothic-gold-text);
+}
+
+.el-date-table td.current:not(.disabled) .el-date-table-cell__text {
+  background-color: var(--gothic-gold);
+  color: var(--gothic-on-gold);
+}
+
+/* ============================================================
+   暗黑专属：配色细节（html.dark）
+   ============================================================ */
+html.dark {
+  /* ---------- 输入框 ---------- */
+  .el-input,
+  .el-textarea {
+    --el-input-bg-color: #100d18;
+    --el-input-border-color: #2c2638;
+    --el-input-hover-border-color: #3e3752;
+    --el-input-focus-border-color: #b8924a;
+  }
+
+  .el-select__wrapper,
+  .el-date-editor {
+    background-color: #100d18;
+  }
+
+  .el-select__wrapper {
+    box-shadow: 0 0 0 1px #2c2638 inset;
+
+    &.is-hovering {
+      box-shadow: 0 0 0 1px #3e3752 inset;
+    }
+
+    &.is-focused {
+      box-shadow: 0 0 0 1px #b8924a inset;
+    }
+  }
+
+  /* ---------- 表格配色 ---------- */
+  .el-table {
+    --el-table-bg-color: #161320;
+    --el-table-tr-bg-color: #161320;
+    --el-table-header-bg-color: #1e1a2a;
+    --el-table-header-text-color: #c9c2b8;
+    --el-table-row-hover-bg-color: #1e1a2a;
+    --el-table-border-color: #262031;
+    --el-table-fixed-box-shadow: var(--el-box-shadow);
+
+    /* 斑马纹：半透明紫灰 */
+    &.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+      background-color: #141019;
+    }
+  }
+
+  /* ---------- 气泡 / 下拉 ---------- */
+  .el-popper {
+    &.is-light,
+    &.is-dark {
+      border: 1px solid #2c2638;
+    }
+  }
+
+  .el-dropdown-menu,
+  .el-select-dropdown {
+    background-color: #1a1626;
+  }
+
+  .el-image__placeholder {
+    background-color: #1d1829;
+  }
+
+  .el-skeleton__item {
+    background: linear-gradient(90deg, #1d1829 25%, #2a2438 37%, #1d1829 63%);
+  }
+}

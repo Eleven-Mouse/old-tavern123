@@ -1,0 +1,175 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/menu/menu",
+      "style": {
+        "navigationBarTitleText": "点餐",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/order/order",
+      "style": {
+        "navigationBarTitleText": "订单",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "pages-checkout",
+      "pages": [
+        { "path": "table/table", "style": { "navigationBarTitleText": "本桌账单详情" } },
+        {
+          "path": "packages/index",
+          "style": {
+            "navigationBarTitleText": "选择优惠券"
+          }
+        },
+        {
+          "path": "dine/dine",
+          "style": {
+            "navigationBarTitleText": "确认订单",
+            "navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#080808"
+          }
+        },
+        {
+          "path": "reservation/index",
+          "style": {
+            "navigationBarTitleText": "预约订座",
+            "navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#080808"
+          }
+        },
+        {
+          "path": "reservationMenu/index",
+          "style": {
+            "navigationBarTitleText": "选择酒品",
+            "navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#080808"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages-order",
+      "pages": [
+        {
+          "path": "orders/detail",
+          "style": {
+            "navigationBarTitleText": "订单详情",
+            "navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#080808"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages-user",
+      "pages": [
+        { "path": "mine/bottles", "style": { "navigationBarTitleText": "我的存酒" } },
+        { "path": "mine/lottery", "style": { "navigationBarTitleText": "抽奖记录" } },
+        {
+          "path": "mine/benefits",
+          "style": {
+            "navigationBarTitleText": "权益与到期提醒"
+          }
+        },
+        {
+          "path": "mine/points",
+          "style": {
+            "navigationBarTitleText": "兑礼积分"
+          }
+        },
+        {
+          "path": "coupons/coupons",
+          "style": {
+            "navigationBarTitleText": "我的优惠券"
+          }
+        },
+        {
+          "path": "mine/userinfo",
+          "style": {
+            "navigationBarTitleText": "个人资料"
+          }
+        },
+        {
+          "path": "mine/content",
+          "style": {
+            "navigationBarTitleText": "协议与服务内容"
+          }
+        },
+        {
+          "path": "login/login",
+          "style": {
+            "navigationBarTitleText": "登录",
+            "navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#080808"
+          }
+        },
+        {
+          "path": "attribution/index",
+          "style": {
+            "navigationBarTitleText": "确认服务员工",
+            "navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#080808"
+          }
+        }
+      ]
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": " ",
+    "navigationBarBackgroundColor": "#080808",
+    "backgroundColor": "#080808",
+    "backgroundTextStyle": "dark",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "color": "#B8AEA1",
+    "selectedColor": "#B52B3A",
+    "backgroundColor": "#080808",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tavern/nav-home.png",
+        "selectedIconPath": "static/tavern/nav-home-active.png"
+      },
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "点单",
+        "iconPath": "static/tavern/nav-menu.png",
+        "selectedIconPath": "static/tavern/nav-menu-active.png"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "订单",
+        "iconPath": "static/tavern/nav-orders.png",
+        "selectedIconPath": "static/tavern/nav-orders-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "static/tavern/nav-mine.png",
+        "selectedIconPath": "static/tavern/nav-mine-active.png"
+      }
+    ]
+  },
+  "uniIdRouter": {}
+}

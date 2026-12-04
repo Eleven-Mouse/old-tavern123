@@ -1,0 +1,219 @@
+# 云端独立配置，不继承 application-local/dev.yaml。
+server:
+  address: 0.0.0.0
+  port: ${PORT:48081}
+  shutdown: graceful
+
+spring:
+  application:
+    name: yshop-server
+  main:
+    allow-circular-references: true
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  servlet:
+    multipart:
+      max-file-size: 16MB
+      max-request-size: 32MB
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+  jackson:
+    serialization:
+      write-dates-as-timestamps: true
+      write-date-timestamps-as-nanoseconds: false
+      write-durations-as-timestamps: true
+      fail-on-empty-beans: false
+  cache:
+    type: REDIS
+    redis:
+      time-to-live: 1h
+  datasource:
+    druid:
+      web-stat-filter:
+        enabled: false
+      stat-view-servlet:
+        enabled: false
+    dynamic:
+      primary: master
+      strict: true
+      druid:
+        initial-size: 2
+        min-idle: 2
+        max-active: 10
+        max-wait: 30000
+        validation-query: SELECT 1
+        test-while-idle: true
+      datasource:
+        master:
+          name: ${MYSQL_DATABASE}
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: ${MYSQL_JDBC_URL}
+          username: ${MYSQL_USERNAME}
+          password: ${MYSQL_PASSWORD}
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DATABASE:0}
+      username: ${REDIS_USERNAME:}
+      password: ${REDIS_PASSWORD}
+      ssl:
+        enabled: ${REDIS_SSL_ENABLED:false}
+      repositories:
+        enabled: false
+  quartz:
+    # 首次验证不执行存量任务；审查任务及后台 CPU 模式后再启用。
+    auto-startup: ${QUARTZ_AUTO_STARTUP:false}
+    scheduler-name: old-tavern
+    job-store-type: jdbc
+    wait-for-jobs-to-complete-on-shutdown: true
+    jdbc:
+      initialize-schema: never
+    properties:
+      org.quartz:
+        scheduler.instanceId: AUTO
+        jobStore:
+          class: org.springframework.scheduling.quartz.LocalDataSourceJobStore
+          isClustered: true
+        threadPool.threadCount: 5
+  boot:
+    admin:
+      client:
+        enabled: false
+      server:
+        enabled: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: NONE
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+    banner: false
+  type-aliases-package: ${yshop.info.base-package}.module.*.dal.dataobject
+  encryptor:
+    password: ${ENCRYPTOR_PASSWORD}
+mybatis-plus-join:
+  banner: false
+  sub-table-logic: true
+  ms-cache: true
+  table-alias: t
+  logic-del-type: on
+easy-trans:
+  is-enable-global: true
+  is-enable-cloud: false
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+knife4j:
+  enable: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+logging:
+  config: file:/app/config/logback.xml
+
+aj:
+  captcha:
+    cache-type: redis
+    type: blockPuzzle
+    jigsaw: classpath:images/jigsaw
+    pic-click: classpath:images/pic-click
+    water-mark: OLD TAVERN
+    interference-options: 0
+    req-frequency-limit-enable: true
+lock4j:
+  acquire-timeout: 3000
+  expire: 30000
+
+wx:
+  miniapp:
+    appid: ${WX_MINIAPP_APP_ID}
+    secret: ${WX_MINIAPP_SECRET}
+    config-storage:
+      type: RedisTemplate
+      key-prefix: wa
+      http-client-type: HttpClient
+  mp:
+    app-id: ${WX_MP_APP_ID:}
+    secret: ${WX_MP_SECRET:}
+    config-storage:
+      type: RedisTemplate
+      key-prefix: wx
+      http-client-type: HttpClient
+justauth:
+  enabled: true
+  type:
+    WECHAT_MINI_APP:
+      client-id: ${wx.miniapp.appid}
+      client-secret: ${wx.miniapp.secret}
+      ignore-check-redirect-uri: true
+      ignore-check-state: true
+  cache:
+    type: REDIS
+    prefix: 'social_auth_state:'
+    timeout: 24h
+sys:
+  user:
+    init-password: ${ADMIN_INITIAL_PASSWORD}
+yshop:
+  info:
+    version: 3.0.0
+    base-package: co.yixiang.yshop
+    isActive: true
+  web:
+    admin-ui:
+      url: ${ADMIN_UI_URL}
+  security:
+    mock-enable: false
+    permit-all-urls:
+      - /admin-api/mp/open/**
+  demo: false
+  h5: ${H5_PUBLIC_URL}
+  # 临时目录仅供兼容代码使用，不能作为商品图或备份的持久存储。
+  file-path: /tmp/yshop-files/
+  websocket:
+    enable: true
+    path: /infra/ws
+    sender-type: redis
+  captcha:
+    enable: true
+  codegen:
+    base-package: ${yshop.info.base-package}
+    db-schemas: ${MYSQL_DATABASE}
+    front-type: 10
+  sms-code:
+    expire-times: 5m
+    send-frequency: 1m
+    send-maximum-quantity-per-day: 10
+    begin-code: 100000
+    end-code: 999999
+  member-expiry-notice:
+    sms-enabled: false
+    wechat-enabled: false
+  pay:
+    order-notify-url: ${BACKEND_PUBLIC_URL}/admin-api/pay/notify/order
+    refund-notify-url: ${BACKEND_PUBLIC_URL}/admin-api/pay/notify/refund
+  trade:
+    order:
+      online-payment-enabled: false
+      app-id: 1
+      pay-expire-time: 2h
+      receive-expire-time: 14d
+      comment-expire-time: 7d
+  backup:
+    auto-enabled: false
+    restore-enabled: false
+    directory: /tmp/yshop-backup-disabled

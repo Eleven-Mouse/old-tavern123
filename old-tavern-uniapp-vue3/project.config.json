@@ -1,0 +1,39 @@
+{
+  "setting": {
+    "compileHotReLoad": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": false,
+    "minifyWXML": true,
+    "minifyWXSS": true
+  },
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      { "type": "file", "value": "static/images/bar/old-testament-hero.png" },
+      { "type": "file", "value": "static/fonts/ZCOOLKuaiLe-Regular.ttf" },
+      { "type": "file", "value": "static/images/home-wine-hero.jpg" },
+      { "type": "file", "value": "static/images/loading.gif" },
+      { "type": "file", "value": "static/images/balance.png" },
+      { "type": "file", "value": "static/images/new002.jpg" },
+      { "type": "file", "value": "static/images/new003.jpg" },
+      { "type": "file", "value": "static/images/index002.png" },
+      { "type": "file", "value": "static/images/index003.png" },
+      { "type": "file", "value": "static/images/mine/cardbg.png" },
+      { "type": "file", "value": "static/tavern/menu-logo.jpg" }
+    ],
+    "include": []
+  },
+  "appid": "wxd3f8c1f9723f9b4b",
+  "editorSetting": {}
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <parent><groupId>co.yixiang.boot</groupId><artifactId>yshop</artifactId><version>${revision}</version></parent>
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>yshop-module-voucher</artifactId><packaging>pom</packaging>
+    <modules><module>yshop-module-voucher-api</module><module>yshop-module-voucher-biz</module></modules>
+</project>

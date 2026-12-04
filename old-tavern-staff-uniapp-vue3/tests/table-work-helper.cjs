@@ -1,0 +1,5 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const vm = require('node:vm')
+const source = fs.readFileSync(path.join(__dirname, '../utils/table-work.js'), 'utf8').replace(/export /g, '')
+module.exports = vm.runInNewContext(source + '\n;({tableWorkTabs,matchesWorkFilter})')
